@@ -1,0 +1,126 @@
+name: Report issue / feature request
+description: Issue or request from a ComEx department (sales channel, chat, or created manually on the board).
+title: "[Issue] "
+labels: ["source:sales", "verify:pending"]
+projects: ["ComEx-dev/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Department, requester email and priority fill the board fields (Department, Requester, Channel, Priority, Start date, Due date) automatically after submit. Stakeholder is set on the project board by the team.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Application
+      options:
+        - ConnectPlus
+        - DocPromo
+        - EasyOrder
+        - MedCompli
+        - On24
+        - ComExOne
+        - ComEx-skills
+        - EagleEye
+        - Nexus
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: department
+    attributes:
+      label: Department
+      description: Requesting department. Alliance 1 / HECA 1 = HA1, etc.
+      options:
+        - HA1 - Alliance 1
+        - HA3 - Alliance 3
+        - HA5 - Alliance 5
+        - HA6 - Alliance 6
+        - HA8 - Alliance 8
+        - OB - Own Brand
+        - MA - Medical Affairs
+        - TGTS
+        - T&CO
+    validations:
+      required: true
+  - type: input
+    id: reporter-name
+    attributes:
+      label: Requester name
+      placeholder: Nguyen Van A
+    validations:
+      required: false
+  - type: dropdown
+    id: stakeholder
+    attributes:
+      label: Stakeholder
+      description: Project field "Stakeholder".
+      options:
+        - SFA
+        - SFE
+        - Manager
+        - Device Control
+    validations:
+      required: true
+  - type: input
+    id: requester-email
+    attributes:
+      label: Requester email
+      description: Work email. Used to notify the requester when solved.
+      placeholder: a.nguyen@dksh.com
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel received
+      options:
+        - Zalo
+        - Microsoft Teams (1:1 / group chat)
+        - Microsoft Teams (channel post)
+        - Outlook (email)
+        - Telegram
+        - Phone call
+        - Manual (GitHub / project board)
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Sets the default due date (Urgent +1d, High +3d, Medium +7d, Low +14d).
+      options:
+        - Urgent - business stopped
+        - High - degraded, no workaround
+        - Medium - workaround exists
+        - Low - minor / cosmetic
+      default: 2
+    validations:
+      required: true
+  - type: input
+    id: due-date
+    attributes:
+      label: Due date
+      description: Optional, YYYY-MM-DD. Empty = default from priority.
+      placeholder: "2026-12-31"
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Requester's message verbatim, then a one-line summary.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag & drop images here.
+    validations:
+      required: false

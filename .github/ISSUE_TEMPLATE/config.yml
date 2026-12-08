@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Application Issue Tracker board
+    url: https://github.com/orgs/ComEx-dev/projects/1
+    about: All app issues across ConnectPlus, DocPromo, EasyOrder, MedCompli, On24, ComExOne.
+  - name: ComExOne board (Project #3)
+    url: https://github.com/orgs/ComEx-dev/projects/3
+    about: ComExOne roadmap and status.

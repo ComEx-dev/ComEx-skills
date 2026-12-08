@@ -1,0 +1,78 @@
+name: Work item / task
+description: Internal task, change or follow-up for the ComEx team (not a user-reported bug).
+title: "[Task] "
+projects: ["ComEx-dev/2"]
+body:
+  - type: dropdown
+    id: department
+    attributes:
+      label: Department
+      description: Department the work is for. Alliance 1 / HECA 1 = HA1, etc.
+      options:
+        - HA1 - Alliance 1
+        - HA3 - Alliance 3
+        - HA5 - Alliance 5
+        - HA6 - Alliance 6
+        - HA8 - Alliance 8
+        - OB - Own Brand
+        - MA - Medical Affairs
+        - TGTS
+        - T&CO
+    validations:
+      required: true
+  - type: input
+    id: requester-email
+    attributes:
+      label: Requester email
+      description: Who asked for it (work email).
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel received
+      options:
+        - Manual (GitHub / project board)
+        - Zalo
+        - Microsoft Teams (1:1 / group chat)
+        - Microsoft Teams (channel post)
+        - Outlook (email)
+        - Telegram
+        - Phone call
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Sets the default due date (Urgent +1d, High +3d, Medium +7d, Low +14d).
+      options:
+        - Urgent - business stopped
+        - High - degraded, no workaround
+        - Medium - workaround exists
+        - Low - minor / cosmetic
+      default: 2
+    validations:
+      required: true
+  - type: input
+    id: due-date
+    attributes:
+      label: Due date
+      description: Optional, YYYY-MM-DD. Empty = default from priority.
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Description
+      description: What needs to be done and why.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: Acceptance criteria / checklist.
+    validations:
+      required: false
