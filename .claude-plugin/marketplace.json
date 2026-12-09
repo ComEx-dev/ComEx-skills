@@ -1,0 +1,6 @@
+{
+  "name": "comex",
+  "description": "ComEx agent skills.",
+  "owner": { "name": "ComEx-dev", "url": "https://github.com/ComEx-dev" },
+  "plugins": [{ "name": "comex-skills", "source": "./" }]
+}
