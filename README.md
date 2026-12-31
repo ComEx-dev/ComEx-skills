@@ -41,6 +41,13 @@ Flat `skills/<name>/` directories; installers ship everything under `skills/`.
 - `claude plugin validate .` passes (exit 0) with warnings: `.claude-plugin/plugin.json` has no `version` (expected per [ADR-0002](docs/adr/0002-flat-layout-commit-tracked.md)); plugin-directory checks report `LICENSE` missing and no icon.
 - `npx skills@latest add . -l` lists all 6 skills.
 
+## Worker Management token
+
+The Worker Management skills authenticate with the scoped Cloudflare Access service token: `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` in the file selected by `WM_ACCESS_ENV` (default `~/.config/cw-plugins/wm-access.env`, mode 600), sent as `CF-Access-Client-Id` / `CF-Access-Client-Secret` to `https://conductor.hecvncomex.com` ([plugin-secrets-templates](skills/plugin-secrets-templates/SKILL.md)).
+
+- **Get a token:** admin-provisioned only — the account admin rotates the service token in Cloudflare (with a grace period) and updates the agent's `WM_ACCESS_ENV` file. Agents must only read their assigned file; never create, rotate, revoke, or delete the token, and never use a Cloudflare account API token.
+- **Check it:** the repo defines no token-validation command. An absent credential or WM `401`/`403` response means WM management is blocked; use the local secret/template fallback described in `plugin-secrets-templates`.
+
 ## Update
 
 `main` is the release; tags are optional for pinning ([ADR-0002](docs/adr/0002-flat-layout-commit-tracked.md)). Every push to `main` ships.
