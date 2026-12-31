@@ -2,7 +2,7 @@
 
 ComEx agent skills. One source (`skills/`), installed into any agent by existing tools. Why: [ADR-0001](docs/adr/0001-existing-installers-single-source.md), [ADR-0002](docs/adr/0002-flat-layout-commit-tracked.md). Terms: [GLOSSARY.md](GLOSSARY.md).
 
-Private repo: installs need GitHub access to `ComEx-dev` (`gh auth login` or SSH key).
+Public repo: no GitHub login, SSH key, or `ComEx-dev` access is needed to install.
 
 ## Install
 
